@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>랩시카 미국 1년차 마케팅 예산 배분</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&family=DM+Serif+Display&family=Gothic+A1:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* === 색: 포인트 색(--acc)은 가장 큰 항목 하나에만 쓴다 === */
+:root{--bg:#F6F5EF;--ink:#173022;--soft:#4F6354;--rule:#CFD8C6;--bar:#748A6C;--track:#E7EBE0;--acc:#D9542F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Gothic A1',sans-serif;word-break:keep-all;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px}
+main{width:100%;max-width:1040px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:34px;line-height:1.35}
+.sub{color:var(--soft);font-size:15px;margin-top:8px}
+/* 검토 단계 표시 */
+.status{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 22px;text-align:right}
+.status strong{display:block;font-size:24px;font-weight:800}
+.status span{font-size:14px}
+.total{display:flex;align-items:baseline;gap:16px;margin:30px 0 22px;padding-bottom:22px;border-bottom:2px solid var(--rule)}
+.total b{font-family:'DM Serif Display',serif;font-weight:400;font-size:84px;line-height:1}
+.total span{color:var(--soft);font-size:16px}
+/* 항목 막대 */
+ul{list-style:none}
+li{display:grid;grid-template-columns:180px 1fr 120px 64px;align-items:center;gap:20px;padding:14px 8px;border-radius:10px;position:relative}
+li:hover,li:focus-visible{background:#ECEFE5;outline:none}
+.name{font-size:18px;font-weight:800}
+.track{height:30px;background:var(--track);border-radius:0 4px 4px 0}
+.fill{display:block;height:100%;width:var(--w);background:var(--bar);border-radius:0 4px 4px 0;transform-origin:left}
+.top .fill{background:var(--acc)}
+.amt{font-family:'DM Serif Display',serif;font-size:32px;text-align:right}
+.pct{font-size:18px;color:var(--soft);text-align:right}
+.tip{position:absolute;left:200px;bottom:calc(100% - 8px);background:var(--ink);color:var(--bg);font-size:13px;padding:7px 12px;border-radius:8px;opacity:0;pointer-events:none;white-space:nowrap;z-index:2}
+li:hover .tip,li:focus-visible .tip{opacity:1}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+/* 일정·근거 */
+.schedule{margin-top:26px;padding:16px 0;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);font-size:16px}
+.schedule b{margin-right:14px}
+footer{margin-top:16px;font-size:12.5px;line-height:1.8;color:var(--soft)}
+.actions{margin-top:20px;text-align:right}
+button{font:800 14px 'Gothic A1',sans-serif;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:99px;padding:9px 20px;cursor:pointer}
+button:hover,button:focus-visible{background:var(--ink);color:var(--bg)}
+/* === 애니메이션: 금액이 큰 순서대로 한 번 나타나고 완성 화면 유지 === */
+.play li{animation:show .5s ease both;animation-delay:calc(var(--i)*.55s + .2s)}
+.play .fill{animation:grow .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.55s + .3s)}
+@keyframes show{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:720px){li{grid-template-columns:1fr auto auto;gap:8px 14px}.track{grid-column:1/-1;grid-row:2}.tip{left:8px}.total b{font-size:60px}}
+@media (prefers-reduced-motion:reduce){.play li,.play .fill{animation:none}}
+</style>
+</head>
+<body>
+<main id="chart" class="play">
+  <header>
+    <div>
+      <h1>랩시카 미국 진출<br>1년차 마케팅 예산 배분</h1>
+      <p class="sub">2026-04-21 배분안 · 2026-04-27 자료 기준</p>
+    </div>
+    <div class="status"><strong>검토 단계 · 미확정</strong><span>6월 경영회의에서 확정 예정</span></div>
+  </header>
+
+  <div class="total"><b>$300K</b><span>검토용 예산 범위 (확정 예산 아님)</span></div>
+
+  <!-- 막대 길이는 $300K 대비 비율이 아니라 가장 큰 항목($120K)을 100%로 잡았다 -->
+  <ul aria-label="항목별 예산">
+    <li class="top" style="--i:0" tabindex="0"><span class="name">인플루언서</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="amt">$120K</span><span class="pct">40%</span><span class="tip">$120K · 전체 $300K의 40%</span></li>
+    <li style="--i:1" tabindex="0"><span class="name">숏폼 광고</span><span class="track"><span class="fill" style="--w:66.7%"></span></span><span class="amt">$80K</span><span class="pct">27%</span><span class="tip">$80K · 전체 $300K의 26.7%</span></li>
+    <li style="--i:2" tabindex="0"><span class="name">LA 팝업</span><span class="track"><span class="fill" style="--w:58.3%"></span></span><span class="amt">$70K</span><span class="pct">23%</span><span class="tip">$70K · 공간 대행사 견적은 $68K</span></li>
+    <li style="--i:3" tabindex="0"><span class="name">마켓플레이스 광고</span><span class="track"><span class="fill" style="--w:25%"></span></span><span class="amt">$30K</span><span class="pct">10%</span><span class="tip">$30K · 전체 $300K의 10%</span></li>
+  </ul>
+  <p class="note">비율은 $300K 대비 계산값(반올림). LA 팝업 공간 대행사 견적은 $68K로 배분액과 $2K 다르며, 차이에 대한 설명은 원본에 없음.</p>
+
+  <p class="schedule"><b>주요 일정</b>6월 경영회의 예산 확정 → 10/6 출시안(미확정, 기존 목표 9/15) → 10/20부터 LA 팝업 10일(조건부)</p>
+
+  <footer>
+    근거 위키 노트: 마케팅 예산 · LA 팝업 · 출시 일정 · 2026-03-16 본부장 메일 - 진출 검토 지시 요약 · 2026-04-21 팝업 콘셉트 회의록 요약 · 2026-04-27 출시 준비 채널 대화 요약 · 2026-03-09 킥오프 회의록 - 미국 진출 검토 착수 요약<br>
+    원본: 2026-03-16 본부장 메일 - 진출 검토 지시.md · 2026-04-21 팝업 콘셉트 회의록.md · 2026-04-27 출시 준비 채널 대화.md · 2026-03-09 킥오프 회의록 - 미국 진출 검토 착수.md
+  </footer>
+
+  <div class="actions"><button type="button" id="replay">↻ 다시 재생</button></div>
+</main>
+<script>
+/* 다시 재생: play 클래스를 뺐다가 다시 붙여 애니메이션을 처음부터 시작한다 */
+document.getElementById('replay').addEventListener('click', () => {
+  const c = document.getElementById('chart');
+  c.classList.remove('play');
+  void c.offsetWidth;
+  c.classList.add('play');
+});
+</script>
+</body>
+</html>
